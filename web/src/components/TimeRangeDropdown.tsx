@@ -1,18 +1,20 @@
 import {
-  Alert,
-  Button,
-  Divider,
-  Dropdown,
-  DropdownItem,
-  DropdownList,
-  Flex,
-  FlexItem,
-  MenuToggle,
-  MenuToggleElement,
-  Modal,
-  ModalVariant,
-  NumberInput,
+	Alert,
+	Button,
+	Divider,
+	Dropdown,
+	DropdownItem,
+	DropdownList,
+	Flex,
+	FlexItem,
+	MenuToggle,
+	MenuToggleElement,
+	NumberInput
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import * as React from 'react';
 import { TFunction, useTranslation } from 'react-i18next';
 import * as time from '../time';

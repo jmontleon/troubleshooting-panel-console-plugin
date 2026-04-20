@@ -10,11 +10,9 @@ interface HelpPopoverProps {
 export const HelpPopover: React.FC<HelpPopoverProps> = ({ header, children }) => {
   return (
     <Popover headerContent=<>{header}</> bodyContent={children}>
-      <Button variant="plain" isInline>
-        <Icon isInline size="sm">
+      <Button icon={<Icon isInline size="sm">
           <OutlinedQuestionCircleIcon />
-        </Icon>
-      </Button>
+        </Icon>} variant="plain" isInline />
     </Popover>
   );
 };

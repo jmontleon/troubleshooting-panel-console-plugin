@@ -94,7 +94,7 @@ describe('Domains', () => {
 });
 
 describe('URIRef', () => {
-  it('constructor', () => {
+  it("function Object() { [native code] }", () => {
     const u = new URIRef('/a/b?c=d&x=y#z');
     expect(u.pathname).toEqual('/a/b');
     expect(Object.fromEntries(u.searchParams.entries())).toEqual({ c: 'd', x: 'y' });
@@ -123,7 +123,7 @@ describe('URIRef', () => {
 });
 
 describe('Node', () => {
-  it('constructor', () => {
+  it("function Object() { [native code] }", () => {
     expect(
       new Node({
         class: 'a:b',

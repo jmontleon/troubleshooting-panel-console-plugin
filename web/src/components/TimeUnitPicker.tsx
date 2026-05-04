@@ -4,6 +4,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
 } from '@patternfly/react-core';
 import * as React from 'react';
 import * as time from '../time';
@@ -28,8 +29,8 @@ export const TimeUnitPicker: React.FC<TimeUnitPickerProps> = ({ unit, onChange }
       id={'unit-select'}
       selected={unit.name}
       isOpen={isOpen}
-      onSelect={(_: React.MouseEvent, value: string) => {
-        const newUnit = time.Unit.get(value);
+      onSelect={(_: React.MouseEvent, value: SelectOptionProps['value']) => {
+        const newUnit = time.Unit.get(value as string);
         if (newUnit) onChange(newUnit);
         setIsOpen(false);
       }}

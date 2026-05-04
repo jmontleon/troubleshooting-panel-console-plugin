@@ -14,6 +14,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   TextArea,
   TextInput,
   Tooltip,
@@ -130,7 +131,7 @@ export const AdvancedSearchForm: React.FC<AdvancedSearchFormProps> = ({
         label={t('Start Query')}
         labelInfo={t('Select starting data')}
         hasNoPaddingTop={true}
-        labelIcon={
+        labelHelp={
           <HelpPopover>
             <Trans t={t}>
               <p>Query to select the starting data for the search.</p>
@@ -177,7 +178,7 @@ export const AdvancedSearchForm: React.FC<AdvancedSearchFormProps> = ({
         label={t('Search Type')}
         labelInfo={t('Neighbours or Goal search')}
         hasNoPaddingTop={true}
-        labelIcon={
+        labelHelp={
           <HelpPopover>
             <Trans t={t}>
               <p>There are two types of correlation search:</p>
@@ -204,7 +205,7 @@ export const AdvancedSearchForm: React.FC<AdvancedSearchFormProps> = ({
             id="search-type"
             isOpen={searchTypeSelectOpen}
             selected={searchType}
-            onSelect={(_e, value: string) => {
+            onSelect={(_e, value: SelectOptionProps['value']) => {
               setSearchType(value as SearchType);
               setSearchTypeSelectOpen(false);
             }}

@@ -183,7 +183,7 @@ export default function Korrel8rPanel() {
                 contentId={advancedContentID}
                 toggleId={advancedToggleID}
                 isExpanded={showAdvanced}
-                onToggle={(_event: React.MouseEvent, on: boolean) => setShowAdvanced(on)}
+                onToggle={(on: boolean) => setShowAdvanced(on)}
                 aria-label={t('Advanced search parameters')}
               >
                 <SlidersHIcon />

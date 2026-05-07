@@ -3,6 +3,8 @@ import {
   Divider,
   EmptyState,
   EmptyStateBody,
+  EmptyStateHeader,
+  EmptyStateIcon,
   EmptyStateVariant,
   ExpandableSection,
   ExpandableSectionToggle,
@@ -192,15 +194,14 @@ export default function Korrel8rPanel() {
 
             {/* Refresh button */}
             <Tooltip content={t('Refresh the graph by re-running the current search.')}>
-              <Button icon={<SyncIcon />}
+              <Button
+                icon={<SyncIcon />}
                 variant="link"
                 size="sm"
                 isAriaDisabled={!search?.queryStr}
                 onClick={() => doSearch(search)}
                 aria-label={t('Refresh')}
-              >
-                
-              </Button>
+              ></Button>
             </Tooltip>
           </Flex>
         </Flex>
@@ -270,8 +271,13 @@ const Searching: React.FC = () => {
   const { t } = useTranslation('plugin__troubleshooting-panel-console-plugin');
   return (
     <div className="tp-plugin__panel-topology-info">
-      <EmptyState  headingLevel="h4" icon={Spinner}  titleText={t('Searching')} variant={EmptyStateVariant.sm}>
-        </EmptyState>
+      <EmptyState variant={EmptyStateVariant.sm}>
+        <EmptyStateHeader
+          headingLevel="h4"
+          titleText={t('Searching')}
+          icon={<EmptyStateIcon icon={Spinner} />}
+        />
+      </EmptyState>
     </div>
   );
 };
@@ -285,7 +291,12 @@ interface TopologyInfoStateProps {
 const TopologyInfoState: React.FC<TopologyInfoStateProps> = ({ titleText, text, isError }) => {
   return (
     <div className="tp-plugin__panel-topology-info">
-      <EmptyState  headingLevel="h4" icon={isError ? ExclamationCircleIcon : CubesIcon}  titleText={titleText} variant={EmptyStateVariant.sm}>
+      <EmptyState variant={EmptyStateVariant.sm}>
+        <EmptyStateHeader
+          headingLevel="h4"
+          titleText={titleText}
+          icon={<EmptyStateIcon icon={isError ? ExclamationCircleIcon : CubesIcon} />}
+        />
         <EmptyStateBody>{text}</EmptyStateBody>
       </EmptyState>
     </div>

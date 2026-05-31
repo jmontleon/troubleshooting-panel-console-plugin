@@ -44,7 +44,6 @@ const DateTimeRangePicker: FC<DateTimeRangePickerProps> = ({ from, to, onDateCha
             <TimePicker
               aria-label="Start time"
               style={{ width: '150px' }}
-              popperProps={{ appendTo: 'inline' }}
               onChange={(_event, time, hour, minute) => {
                 if (isValidDate(from)) {
                   onDateChange('start', from as Date, hour, minute); // Update start time
@@ -77,7 +76,6 @@ const DateTimeRangePicker: FC<DateTimeRangePickerProps> = ({ from, to, onDateCha
           <InputGroupItem>
             <TimePicker
               style={{ width: '150px' }}
-              popperProps={{ appendTo: 'inline' }}
               onChange={(_event, time, hour, minute) => {
                 if (isValidDate(to)) {
                   onDateChange('end', to as Date, hour, minute); // Update end time

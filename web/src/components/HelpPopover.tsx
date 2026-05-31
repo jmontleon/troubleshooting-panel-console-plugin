@@ -1,4 +1,4 @@
-import { Button, Icon, Popover } from '@patternfly/react-core';
+import { Button, Popover } from '@patternfly/react-core';
 import { OutlinedQuestionCircleIcon } from '@patternfly/react-icons';
 import { FC, ReactNode } from 'react';
 
@@ -10,11 +10,7 @@ interface HelpPopoverProps {
 export const HelpPopover: FC<HelpPopoverProps> = ({ header, children }) => {
   return (
     <Popover headerContent={header} bodyContent={children}>
-      <Button variant="plain" isInline>
-        <Icon isInline size="sm">
-          <OutlinedQuestionCircleIcon />
-        </Icon>
-      </Button>
+      <Button variant="plain" isInline icon={<OutlinedQuestionCircleIcon />} />
     </Popover>
   );
 };

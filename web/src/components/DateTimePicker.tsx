@@ -31,7 +31,6 @@ export const DateTimePicker: FC<{
             if (isValid) onChange(setTime(date, hour, minute, second));
           }}
           is24Hour={true}
-          menuAppendTo={() => document.body}
           style={{ width: '150px' }}
         />
       </InputGroupItem>

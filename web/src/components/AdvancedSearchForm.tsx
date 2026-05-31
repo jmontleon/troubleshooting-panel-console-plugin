@@ -14,6 +14,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   TextArea,
   TextInput,
   Tooltip,
@@ -199,7 +200,7 @@ export const AdvancedSearchForm: FC<AdvancedSearchFormProps> = ({ search, onSear
             id="search-type"
             isOpen={searchTypeSelectOpen}
             selected={searchType}
-            onSelect={(_e, value: string) => {
+            onSelect={(_e, value: SelectOptionProps['value']) => {
               setSearchType(value as SearchType);
               setSearchTypeSelectOpen(false);
             }}

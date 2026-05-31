@@ -4,6 +4,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
 } from '@patternfly/react-core';
 
 import { useTimeUnitLabel } from '../hooks/useTimeUnitLabel';
@@ -31,7 +32,7 @@ export const TimeUnitPicker: FC<TimeUnitPickerProps> = ({ unit, onChange }) => {
       id={'unit-select'}
       selected={unit}
       isOpen={isOpen}
-      onSelect={(_: ReactMouseEvent<Element, MouseEvent>, value: string | number) => {
+      onSelect={(_: ReactMouseEvent<Element, MouseEvent>, value: SelectOptionProps['value']) => {
         onChange(value as time.Unit);
         setIsOpen(false);
       }}

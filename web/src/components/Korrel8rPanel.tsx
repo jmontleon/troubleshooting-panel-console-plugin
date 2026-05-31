@@ -170,9 +170,8 @@ export default function Korrel8rPanel() {
                   isAriaDisabled={!search?.queryStr}
                   onClick={() => refetch()}
                   aria-label={t('Refresh')}
-                >
-                  <SyncIcon />
-                </Button>
+                  icon={<SyncIcon />}
+                />
               </Tooltip>
             )}
           </Flex>

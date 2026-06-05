@@ -249,8 +249,12 @@ const Searching: React.FC = () => {
   const { t } = useTranslation('plugin__troubleshooting-panel-console-plugin');
   return (
     <div className="tp-plugin__panel-topology-info">
-      <EmptyState variant={EmptyStateVariant.sm} titleText={t('Searching')} headingLevel="h4" icon={Spinner}>
-      </EmptyState>
+      <EmptyState
+        variant={EmptyStateVariant.sm}
+        titleText={t('Searching')}
+        headingLevel="h4"
+        icon={Spinner}
+      ></EmptyState>
     </div>
   );
 };

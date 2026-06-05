@@ -46,7 +46,12 @@ export default function Popover() {
             </Title>
           </FlexItem>
           <FlexItem>
-            <Button variant="plain" aria-label="Close" onClick={close} icon={<TimesCircleIcon className="tp-plugin__popover-close" />} />
+            <Button
+              variant="plain"
+              aria-label="Close"
+              onClick={close}
+              icon={<TimesCircleIcon className="tp-plugin__popover-close" />}
+            />
           </FlexItem>
         </Flex>
         <StackItem className="tp-plugin__popover-content" isFilled={true}>

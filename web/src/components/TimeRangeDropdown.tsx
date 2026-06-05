@@ -73,11 +73,7 @@ const TimeRangeModal: React.FC<TimeRangeModalProps> = ({ initialRange, onSave, o
   const isValid = start < end;
 
   return (
-    <Modal
-      variant={ModalVariant.small}
-      isOpen
-      onClose={onClose}
-    >
+    <Modal variant={ModalVariant.small} isOpen onClose={onClose}>
       <ModalHeader title={t('Custom time range')} />
       <ModalBody>
         <Flex direction={{ default: 'column' }} spaceItems={{ default: 'spaceItemsMd' }}>
@@ -90,7 +86,12 @@ const TimeRangeModal: React.FC<TimeRangeModalProps> = ({ initialRange, onSave, o
             <DateTimePicker date={end} onChange={setEnd} />
           </FlexItem>
           {!isValid && (
-            <Alert variant="danger" isInline isPlain title={t('End time must be after start time')} />
+            <Alert
+              variant="danger"
+              isInline
+              isPlain
+              title={t('End time must be after start time')}
+            />
           )}
         </Flex>
       </ModalBody>
@@ -125,11 +126,7 @@ const DurationModal: React.FC<DurationModalProps> = ({ initialDuration, onSave, 
   const onChangeCount = (n: number) => setCount(Math.max(1, n || 1));
 
   return (
-    <Modal
-      variant={ModalVariant.small}
-      isOpen
-      onClose={onClose}
-    >
+    <Modal variant={ModalVariant.small} isOpen onClose={onClose}>
       <ModalHeader title={t('Custom duration')} />
       <ModalBody>
         <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }}>
